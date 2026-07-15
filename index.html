@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script
+      src="https://kit.fontawesome.com/8753f94068.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <title>Frontend Mentor | Contact form</title>
+  </head>
+  <body>
+    <div class="pop">
+      <h3>
+        <i
+          class="fa-regular fa-circle-check"
+          style="color: rgb(255, 255, 255)"
+        ></i>
+        Message Sent!
+      </h3>
+      <p>Thanks for completing the form. We'll be in touch soon!</p>
+    </div>
+    <main class="contact">
+      <h1>Contact Us</h1>
+      <form novalidate>
+        <!-- FIRST NAME -->
+        <div class="group">
+          <label for="fName">First Name</label>
+          <input type="text" id="fName" name="first-name" required />
+          <span class="error-message" arial-live="polite"></span>
+        </div>
+
+        <!-- LAST NAME -->
+
+        <div class="group">
+          <label for="lName">Last Name</label>
+          <input type="text" id="lName" name="last-name" required />
+          <span class="error-message" arial-live="polite"></span>
+        </div>
+
+        <!-- EMAIL ADDRESS -->
+
+        <div class="group span-all">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            data-error="Please enter a valid email address"
+            id="email"
+            name="email"
+            required
+          />
+          <span class="error-message" arial-live="polite"></span>
+        </div>
+
+        <!-- QUERY TYPE /RADIO BUTTONS -->
+        <fieldset class="span-all">
+          <legend>Query Type</legend>
+
+          <!-- GENERAL ENQUIRY -->
+          <div class="group">
+            <input
+              type="radio"
+              id="general"
+              name="query"
+              value="General-Equiry"
+              required
+            />
+            <label for="general">General Enquiry</label>
+          </div>
+
+          <!-- SUPPORT REQUEST -->
+          <div class="group">
+            <input
+              type="radio"
+              id="support"
+              name="query"
+              value="Support-Request"
+              required
+            />
+            <label for="support">Support Request</label>
+          </div>
+          <span class="error-message" arial-live="polite"></span>
+        </fieldset>
+
+        <!-- MESSAEGE -->
+        <div class="group span-all">
+          <label for="message">Message</label>
+          <textarea type="text" id="message" name="message" required></textarea>
+          <span class="error-message" arial-live="polite"></span>
+        </div>
+
+        <!-- CONSENT -->
+        <div class="group span-all">
+          <input
+            type="checkbox"
+            data-error="To submit this form, please consent to being contacted"
+            name="consent"
+            id="consent"
+            required
+          />
+          <label for="consent"> I consent to being contacted by the team</label>
+          <span class="error-message span" arial-live="polite"></span>
+        </div>
+        <!-- SUBMIT BUTTON -->
+        <button class="span-all">Submit</button>
+      </form>
+    </main>
+
+    <!-- Please select a query type -->
+  </body>
+  <script src="./script.js"></script>
+</html>

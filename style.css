@@ -1,0 +1,228 @@
+@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap");
+
+@layer reset {
+  *,
+  ::before ::after {
+    box-sizing: border-box;
+  }
+}
+
+body {
+  accent-color: hsl(169, 82%, 27%);
+  background-color: hsl(148, 38%, 91%);
+  font-family: "Karla", sans-serif;
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  position: relative;
+}
+
+input,
+button,
+textarea {
+  font: inherit;
+}
+
+.contact {
+  background-color: hsl(0, 0%, 100%);
+  padding: 2rem;
+  border-radius: 2rem;
+  width: 600px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.group {
+  display: grid;
+  grid-auto-rows: min-content;
+}
+
+.group:has(:not([type="radio"])[required]) label::after {
+  content: "*";
+  color: hsl(169, 82%, 27%);
+  margin-left: 1ch;
+}
+
+.group:has(:not([type="radio"])[required]) label {
+  margin-bottom: 1rem;
+}
+
+fieldset:has([required]) legend::after {
+  content: "*";
+  color: hsl(169, 82%, 27%);
+  margin-left: 1ch;
+}
+
+.span-all {
+  grid-column: 1/-1;
+}
+
+input,
+textarea {
+  border: 1px solid hsl(187, 24%, 22%);
+  border-radius: 6px;
+  padding: 0.8em 1.5em;
+}
+
+input:focus-visible {
+  outline-color: hsl(169, 82%, 27%);
+}
+
+textarea:focus-visible {
+  outline-color: hsl(169, 82%, 27%);
+}
+
+textarea {
+  resize: none;
+  box-sizing: content-box;
+  height: 3lh;
+}
+
+fieldset {
+  padding: 0;
+  border: none;
+  display: grid;
+  gap: inherit;
+  grid-template-columns: inherit;
+}
+
+fieldset .group {
+  display: flex;
+  gap: 0.5rem;
+  border: 1px solid hsl(187, 24%, 22%);
+  border-radius: 6px;
+  padding: 0.8em 1.5em;
+}
+
+.group:has([type="radio"]:checked) {
+  background-color: hsl(148, 38%, 91%);
+  border-color: hsl(169, 82%, 27%);
+}
+
+.group:has([type="radio"]) {
+  cursor: pointer;
+}
+
+.group:has([type="checkbox"]) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1ch;
+}
+
+/* place error message under the checkbox/label row */
+.group:has([type="checkbox"]) .error-message {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+}
+
+.group:has([type="checkbox"]) label {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+}
+
+legend {
+  margin-bottom: 1rem;
+  color: hsl(187, 24%, 22%);
+}
+
+button {
+  background-color: hsl(169, 82%, 27%);
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+}
+
+label {
+  color: hsl(187, 24%, 22%);
+}
+
+input:user-invalid {
+  border-color: hsl(0, 66%, 54%);
+}
+
+.error-message {
+  color: hsl(0, 66%, 54%);
+  margin-top: 0.5rem;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+/* POP UP MENU */
+.pop {
+  display: none;
+  position: absolute;
+  top: 1px;
+  background-color: hsl(187, 24%, 22%);
+  color: white;
+  width: 22rem;
+  height: 4rem;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.pop h3 {
+  font-size: 1rem;
+}
+
+.pop p {
+  font-size: 0.8rem;
+}
+/* MEDIA QUERY */
+@media (max-width: 600px) {
+  body {
+    margin: 0;
+    padding: 1rem;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("./design/mobile-design.jpg");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: contain;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .contact {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .span-all {
+    grid-column: auto;
+  }
+
+  .group:has([type="checkbox"]) {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  input,
+  textarea,
+  button {
+    width: 100%;
+  }
+
+  button {
+    padding: 0.9rem 1.5rem;
+  }
+}
